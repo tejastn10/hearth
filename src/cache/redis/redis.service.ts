@@ -114,7 +114,7 @@ export class RedisService implements OnModuleInit {
 	}
 
 	async zrange<T = unknown>(key: string, start = 0, stop = -1): Promise<T[]> {
-		const members = await this.client.zrange(key, start, stop);
+		const members = await this.client.zrange(key, String(start), String(stop));
 		return members.map((m) => {
 			try {
 				return JSON.parse(m);
